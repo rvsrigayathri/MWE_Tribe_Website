@@ -1,0 +1,266 @@
+/* ==========================================================================
+   MWE Tribe Stylesheet
+   Mobile-first plain CSS using design tokens from guide.md.
+   ========================================================================== */
+
+/* 1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --plum: #4A2545;      /* headings, buttons, footer */
+  --ink: #2E2430;       /* body text */
+  --mist: #FBF7F8;      /* page background */
+  --blush: #F3DDE1;     /* alternate sections */
+  --sage: #C9D8C5;      /* initiative and habit areas */
+  --marigold: #E9A83A;  /* small accents only, never text */
+  --white: #FFFFFF;
+
+  /* Typography */
+  --font-heading: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-base: 1.0625rem; /* 17px minimum body size */
+  --line-measure: 68ch;   /* keep lines under 75 characters */
+
+  /* Spacing scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 5.5rem;
+
+  /* Layout & shapes */
+  --container-max: 72rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+}
+
+/* 2. Minimal Reset
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--mist);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 3. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 400; /* Young Serif only ships regular weight */
+  line-height: 1.2;
+  color: var(--plum);
+  margin: 0 0 var(--space-2);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 var(--space-2);
+  max-width: var(--line-measure);
+}
+
+a {
+  color: var(--plum);
+  text-underline-offset: 0.2em;
+}
+
+/* 4. Accessibility Helpers
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--plum);
+  color: var(--white);
+  border-radius: 0 0 var(--radius-sm) 0;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 5. Layout Utilities
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-4);
+  }
+}
+
+/* 6. Reduced Motion Preference
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 7. Phase 1 Setup Preview (temporary; removed when sections are built)
+   -------------------------------------------------------------------------- */
+.setup-preview {
+  padding-block: var(--space-5);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin-bottom: var(--space-2);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--marigold);
+}
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.swatch-grid {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .swatch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .swatch-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.swatch {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  border: 1px solid rgba(46, 36, 48, 0.12);
+}
+
+.swatch code {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.swatch--plum {
+  background-color: var(--plum);
+  color: var(--white);
+}
+
+.swatch--ink {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.swatch--mist {
+  background-color: var(--mist);
+  color: var(--ink);
+}
+
+.swatch--blush {
+  background-color: var(--blush);
+  color: var(--ink);
+}
+
+.swatch--sage {
+  background-color: var(--sage);
+  color: var(--ink);
+}
+
+.swatch--marigold {
+  background-color: var(--marigold);
+  color: var(--ink);
+}

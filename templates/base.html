@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ site.meta_title }}</title>
+  <meta name="description" content="{{ site.meta_description }}">
+
+  <!-- Google Fonts: Young Serif (headings) and Figtree (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main stylesheet (plain CSS with design tokens) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+  <!-- Vanilla JS for mobile menu only (added in Phase 2) -->
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <!-- Keyboard accessibility: lets users jump straight to the page content -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  {% block header %}{% endblock %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}{% endblock %}
+</body>
+</html>

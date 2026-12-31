@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <!-- Phase 1 Setup preview: confirms Flask, templates, fonts, and CSS tokens work.
+       This will be replaced with the 7 page sections starting in Phase 2. -->
+  <section class="setup-preview container" aria-labelledby="setup-heading">
+    <p class="eyebrow">Phase 1 &middot; Setup Complete</p>
+    <h1 id="setup-heading">{{ site.name }}</h1>
+    <p class="tagline">{{ site.tagline }}</p>
+    <p>
+      The Flask app, folder structure, base template, Google Fonts, and CSS
+      color tokens are wired up and ready for Phase 2 (Header &amp; Home).
+    </p>
+
+    <ul class="swatch-grid" aria-label="Color palette tokens">
+      <li class="swatch swatch--plum"><span>--plum</span><code>#4A2545</code></li>
+      <li class="swatch swatch--ink"><span>--ink</span><code>#2E2430</code></li>
+      <li class="swatch swatch--mist"><span>--mist</span><code>#FBF7F8</code></li>
+      <li class="swatch swatch--blush"><span>--blush</span><code>#F3DDE1</code></li>
+      <li class="swatch swatch--sage"><span>--sage</span><code>#C9D8C5</code></li>
+      <li class="swatch swatch--marigold"><span>--marigold</span><code>#E9A83A</code></li>
+    </ul>
+  </section>
+{% endblock %}
