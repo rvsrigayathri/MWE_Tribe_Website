@@ -62,6 +62,7 @@ COPY = {
             },
             {
                 "title": "Monthly Connects",
+                "meta": "2 sessions a month",
                 "description": "[PLACEHOLDER: Details about 2 sessions a month]",
             },
             {

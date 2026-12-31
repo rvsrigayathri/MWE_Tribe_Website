@@ -1,0 +1,23 @@
+{# Section 4: Initiatives
+   Lists awareness campaigns, community activities, habit challenges,
+   and discussions & speaker sessions on the sage background token. #}
+<section class="section section--sage" id="initiatives" aria-labelledby="initiatives-heading">
+  <div class="container">
+    <div class="section__header">
+      <p class="eyebrow">Growing Together</p>
+      <h2 id="initiatives-heading">{{ copy.initiatives.heading }}</h2>
+    </div>
+
+    <div class="initiatives-grid">
+      {# Bracket syntax avoids clashing with Python's dict.items() method #}
+      {% for item in copy.initiatives["items"] %}
+        <article class="card card--light card--initiative">
+          <h3 class="card__title">{{ item.title }}</h3>
+          <p class="card__text {% if '[PLACEHOLDER' in item.description %}is-placeholder{% endif %}">
+            {{ item.description }}
+          </p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

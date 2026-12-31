@@ -1,0 +1,33 @@
+{# Section 2: About Us
+   Covers who we are, mission, vision, and why we started.
+   Uses the blush background token to alternate cleanly with the hero. #}
+<section class="section section--blush" id="about" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section__header">
+      <p class="eyebrow">Who We Are</p>
+      <h2 id="about-heading">{{ copy.about.heading }}</h2>
+      <p class="section__lead {% if '[PLACEHOLDER' in copy.about.who_we_are %}is-placeholder{% endif %}">
+        {{ copy.about.who_we_are }}
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <article class="card card--light">
+        <h3 class="card__title">Our Mission</h3>
+        <p class="card__text">{{ copy.about.mission }}</p>
+      </article>
+
+      <article class="card card--light">
+        <h3 class="card__title">Our Vision</h3>
+        <p class="card__text">{{ copy.about.vision }}</p>
+      </article>
+    </div>
+
+    <article class="card card--story">
+      <h3 class="card__title">Why We Started</h3>
+      <p class="card__text {% if '[PLACEHOLDER' in copy.about.story %}is-placeholder{% endif %}">
+        {{ copy.about.story }}
+      </p>
+    </article>
+  </div>
+</section>

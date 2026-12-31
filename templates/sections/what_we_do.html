@@ -1,0 +1,27 @@
+{# Section 3: What We Do
+   Highlights Healthy Habit Formation, Monthly Connects (2 sessions a month),
+   and Community Space. Uses mist background with soft sage accents. #}
+<section class="section section--mist" id="what-we-do" aria-labelledby="what-we-do-heading">
+  <div class="container">
+    <div class="section__header">
+      <p class="eyebrow">How We Support You</p>
+      <h2 id="what-we-do-heading">{{ copy.what_we_do.heading }}</h2>
+    </div>
+
+    <div class="pillars-grid">
+      {# Bracket syntax avoids clashing with Python's dict.items() method #}
+      {% for item in copy.what_we_do["items"] %}
+        <article class="card card--pillar{% if loop.index == 1 %} card--sage-tint{% endif %}">
+          <span class="card__step" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
+          <h3 class="card__title">{{ item.title }}</h3>
+          {% if item.meta %}
+            <p class="card__meta">{{ item.meta }}</p>
+          {% endif %}
+          <p class="card__text {% if '[PLACEHOLDER' in item.description %}is-placeholder{% endif %}">
+            {{ item.description }}
+          </p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -579,7 +579,177 @@ a {
   }
 }
 
-/* 8. Reduced Motion Preference
+/* 8. Shared Section & Card Styles (Phases 3 & 4)
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--space-5);
+}
+
+.section--mist {
+  background-color: var(--mist);
+}
+
+.section--blush {
+  background-color: var(--blush);
+}
+
+.section--sage {
+  background-color: var(--sage);
+}
+
+.section__header {
+  max-width: 44rem;
+  margin-bottom: var(--space-4);
+}
+
+.section__lead {
+  font-size: clamp(1.0625rem, 1.8vw, 1.18rem);
+  margin-top: var(--space-1);
+}
+
+/* Soft rounded cards without heavy shadows */
+.card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  border: 1px solid rgba(74, 37, 69, 0.1);
+}
+
+.card--light {
+  background-color: var(--mist);
+}
+
+.card__title {
+  margin-bottom: 0.65rem;
+}
+
+.card__text {
+  margin-bottom: 0;
+}
+
+.card__meta {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--sage);
+  color: var(--plum);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Subtle highlight for unapproved [PLACEHOLDER] copy so reviewers can spot it.
+   Disappears automatically once real text replaces [PLACEHOLDER] in content.py. */
+.is-placeholder {
+  font-style: italic;
+  color: rgba(46, 36, 48, 0.82);
+  border-left: 3px dashed rgba(74, 37, 69, 0.35);
+  padding-left: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+/* 9. Sections 2–4: About Us, What We Do, Initiatives
+   -------------------------------------------------------------------------- */
+/* About Us: mission & vision side by side on tablet/desktop, story below */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.card--story {
+  background-color: rgba(251, 247, 248, 0.75);
+}
+
+@media (min-width: 768px) {
+  .about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* What We Do: 3 pillars (stacked on mobile, 2+1 balanced on tablet, 3 on desktop) */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.card--pillar {
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card--sage-tint {
+  background-color: rgba(201, 216, 197, 0.42);
+}
+
+.card__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--blush);
+  color: var(--plum);
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+}
+
+.card--sage-tint .card__step {
+  background-color: var(--mist);
+}
+
+@media (min-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card--pillar:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card--pillar:last-child {
+    grid-column: span 1;
+  }
+}
+
+/* Initiatives: 2x2 grid on tablet/desktop */
+.initiatives-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.card--initiative {
+  border-top: 4px solid var(--plum);
+}
+
+@media (min-width: 768px) {
+  .initiatives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 10. Reduced Motion Preference
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
