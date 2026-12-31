@@ -107,7 +107,7 @@ COPY = {
     },
     "contact": {
         "heading": "Contact",
-        "email": "[PLACEHOLDER: contact email]",
+        "email": "mweinfinity@gmail.com",
         "social_links": [
             # Add real links once supplied, e.g.:
             # {"label": "Instagram", "url": "https://..."},
