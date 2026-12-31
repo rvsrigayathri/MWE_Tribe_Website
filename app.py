@@ -29,6 +29,6 @@ def home():
 
 
 if __name__ == "__main__":
-    # Debug mode is enabled for local development only.
-    # It will be turned off in Phase 6 (Deploy).
-    app.run(debug=True)
+    # Debug mode is turned off for Phase 6 (Deploy).
+    # For local live-reloading during development, run: flask --app app run --debug
+    app.run(debug=False)
