@@ -566,12 +566,12 @@ a {
 
   .circle--empower {
     padding-bottom: 3.1rem;
-    padding-left: 2rem;
+    padding-left: 2.25rem;
   }
 
   .circle--transform {
     padding-bottom: 3.1rem;
-    padding-right: 1.6rem;
+    padding-right: 1.9rem;
   }
 
   .circles__accent {
@@ -741,7 +741,17 @@ a {
 }
 
 .card--initiative {
-  border-top: 4px solid var(--plum);
+  position: relative;
+}
+
+.card--initiative::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--plum);
+  margin-bottom: var(--space-2);
 }
 
 @media (min-width: 768px) {
@@ -854,6 +864,10 @@ a {
 .join-box__note {
   margin: 0;
   font-size: 0.95rem;
+  border-left: 0;
+  border: 1px dashed rgba(74, 37, 69, 0.4);
+  border-radius: var(--radius-pill);
+  padding: 0.3rem 0.9rem;
 }
 
 .btn--disabled {
