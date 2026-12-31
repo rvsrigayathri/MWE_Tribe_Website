@@ -5,6 +5,8 @@ Run locally with:
     python app.py
 """
 
+from datetime import datetime
+
 from flask import Flask, render_template
 
 from content import COPY, NAV_LINKS, SITE
@@ -22,6 +24,7 @@ def home():
         site=SITE,
         nav_links=NAV_LINKS,
         copy=COPY,
+        current_year=datetime.now().year,
     )
 
 

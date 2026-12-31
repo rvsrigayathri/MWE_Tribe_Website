@@ -1,0 +1,50 @@
+{# Section 7: Contact & Footer
+   Plum background with high-contrast text, contact email, social links,
+   and simple copyright line. #}
+<footer class="site-footer" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2 id="contact-heading" class="footer__heading">{{ site.name }}</h2>
+        <p class="footer__tagline">{{ site.tagline }}</p>
+      </div>
+
+      <div class="footer-group">
+        <h3 class="footer__subheading">{{ copy.contact.heading }}</h3>
+        {% if '[PLACEHOLDER' in copy.contact.email %}
+          <p class="footer__text footer__placeholder">{{ copy.contact.email }}</p>
+        {% else %}
+          <p class="footer__text">
+            <a class="footer__link" href="mailto:{{ copy.contact.email }}">{{ copy.contact.email }}</a>
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="footer-group">
+        <h3 class="footer__subheading">Connect</h3>
+        {% if copy.contact.social_links %}
+          <ul class="footer-links">
+            {% for social in copy.contact.social_links %}
+              <li>
+                <a
+                  class="footer__link"
+                  href="{{ social.url }}"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{ social.label }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="footer__text footer__placeholder">[PLACEHOLDER: social links]</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer__copy">&copy; {{ current_year }} {{ site.name }}. {{ site.tagline }}</p>
+    </div>
+  </div>
+</footer>

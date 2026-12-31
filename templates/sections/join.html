@@ -1,0 +1,29 @@
+{# Section 6: Join the Tribe
+   Warm invitation and button linking to the client's Google Form. #}
+<section class="section section--blush" id="join" aria-labelledby="join-heading">
+  <div class="container">
+    <div class="join-box">
+      <p class="eyebrow">Become a Member</p>
+      <h2 id="join-heading">{{ copy.join.heading }}</h2>
+      <p class="join-box__body">{{ copy.join.body }}</p>
+
+      {% if site.join_url.startswith('http') %}
+        <a
+          class="btn btn--primary"
+          href="{{ site.join_url }}"
+          target="_blank"
+          rel="noopener"
+        >
+          {{ copy.join.cta_label }}
+        </a>
+      {% else %}
+        <div class="join-box__placeholder">
+          <button class="btn btn--primary btn--disabled" type="button" disabled aria-disabled="true">
+            {{ copy.join.cta_label }}
+          </button>
+          <p class="join-box__note is-placeholder">{{ site.join_url }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

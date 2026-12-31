@@ -1,0 +1,54 @@
+{# Section 5: Experiences
+   Displays member testimonials and a lazy-loaded photo gallery.
+   Per guide.md Phase 4, the testimonials block stays hidden when empty.
+   Only publish photos of members with permission (guardian consent if under 18). #}
+<section class="section section--mist" id="experiences" aria-labelledby="experiences-heading">
+  <div class="container">
+    <div class="section__header">
+      <p class="eyebrow">Community Voices</p>
+      <h2 id="experiences-heading">{{ copy.experiences.heading }}</h2>
+    </div>
+
+    {% if copy.experiences.testimonials %}
+      <div class="testimonials-grid">
+        {% for item in copy.experiences.testimonials %}
+          <figure class="card testimonial">
+            <blockquote class="testimonial__quote">
+              <p>&ldquo;{{ item.quote }}&rdquo;</p>
+            </blockquote>
+            <figcaption class="testimonial__author">{{ item.name }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if copy.experiences.photos %}
+      <div class="gallery-grid" aria-label="Community photo gallery">
+        {% for photo in copy.experiences.photos %}
+          <figure class="gallery-item">
+            <img
+              class="gallery-item__img"
+              src="{{ url_for('static', filename='images/' ~ photo.filename) }}"
+              alt="{{ photo.alt }}"
+              loading="lazy"
+              decoding="async"
+              width="{{ photo.width | default(640) }}"
+              height="{{ photo.height | default(480) }}"
+            >
+            {% if photo.caption %}
+              <figcaption class="gallery-item__caption">{{ photo.caption }}</figcaption>
+            {% endif %}
+          </figure>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if not copy.experiences.testimonials and not copy.experiences.photos %}
+      <div class="card card--empty-state">
+        <p class="card__text is-placeholder">
+          [PLACEHOLDER: Community feedback, testimonials, and approved photos will appear here once shared with permission.]
+        </p>
+      </div>
+    {% endif %}
+  </div>
+</section>
