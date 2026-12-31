@@ -8,6 +8,7 @@
 :root {
   /* Colors */
   --plum: #4A2545;      /* headings, buttons, footer */
+  --plum-dark: #381B34; /* hover/active state for plum buttons */
   --ink: #2E2430;       /* body text */
   --mist: #FBF7F8;      /* page background */
   --blush: #F3DDE1;     /* alternate sections */
@@ -31,6 +32,7 @@
 
   /* Layout & shapes */
   --container-max: 72rem;
+  --header-height: 4.5rem;
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
   --radius-lg: 1.5rem;
@@ -57,12 +59,18 @@ body {
   line-height: 1.65;
   color: var(--ink);
   background-color: var(--mist);
+  overflow-x: clip;
 }
 
 img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* Keep anchored sections clear of the sticky header */
+section[id] {
+  scroll-margin-top: var(--header-height);
 }
 
 /* 3. Typography
@@ -73,13 +81,13 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: 400; /* Young Serif only ships regular weight */
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--plum);
   margin: 0 0 var(--space-2);
 }
 
 h1 {
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-size: clamp(2.15rem, 5.2vw, 3.6rem);
 }
 
 h2 {
@@ -111,7 +119,7 @@ a {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 100;
+  z-index: 200;
   padding: var(--space-1) var(--space-2);
   background-color: var(--plum);
   color: var(--white);
@@ -136,7 +144,7 @@ a {
   border: 0;
 }
 
-/* 5. Layout Utilities
+/* 5. Layout & Shared Components
    -------------------------------------------------------------------------- */
 .container {
   width: 100%;
@@ -151,7 +159,427 @@ a {
   }
 }
 
-/* 6. Reduced Motion Preference
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--plum);
+  margin-bottom: var(--space-2);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--marigold);
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.7rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn--primary {
+  background-color: var(--plum);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background-color: var(--plum-dark);
+}
+
+.btn--primary:active {
+  transform: translateY(1px);
+}
+
+.btn--sm {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+/* 6. Sticky Header & Mobile Menu
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(251, 247, 248, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(74, 37, 69, 0.12);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: var(--space-2);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--plum);
+  flex-shrink: 0;
+}
+
+.brand__dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--marigold);
+}
+
+.brand__name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.brand__logo {
+  height: 2.25rem;
+  width: auto;
+}
+
+/* Hamburger button (mobile only) */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(74, 37, 69, 0.22);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle__line {
+  width: 1.35rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--plum);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Animate hamburger lines into an X when open */
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile dropdown nav */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--mist);
+  border-bottom: 1px solid rgba(74, 37, 69, 0.14);
+  padding: var(--space-3);
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.site-nav.is-open {
+  display: flex;
+}
+
+.site-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 0.6rem 0.25rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.site-nav__link:hover {
+  color: var(--plum);
+  text-decoration: underline;
+}
+
+.site-nav__cta {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Desktop header layout (keeps 768px tablet clean without crowding 5 links + CTA) */
+@media (min-width: 960px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    gap: var(--space-3);
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .site-nav__link {
+    padding: 0.35rem 0;
+    font-size: 0.96rem;
+    white-space: nowrap;
+  }
+
+  .site-nav__cta {
+    width: auto;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 7. Section 1: Home / Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-4) var(--space-5);
+  background-color: var(--mist);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero__title {
+  max-width: 14ch;
+  margin-bottom: var(--space-2);
+}
+
+.hero__intro {
+  font-size: clamp(1.0625rem, 1.8vw, 1.2rem);
+  color: var(--ink);
+  margin-bottom: var(--space-3);
+  max-width: 44ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.hero__secondary-link {
+  font-weight: 600;
+  color: var(--plum);
+  text-decoration: underline;
+  padding-block: 0.4rem;
+}
+
+.hero__secondary-link:hover {
+  color: var(--plum-dark);
+}
+
+/* Signature motif: three soft overlapping circles (hero only) */
+.hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--space-2);
+}
+
+.circles {
+  position: relative;
+  width: 17rem;   /* ~272px — fits comfortably at 360px viewport */
+  height: 15.5rem;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+}
+
+/* Top circle: Aware (soft blush) */
+.circle--aware {
+  width: 10.25rem;
+  height: 10.25rem;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(243, 221, 225, 0.88);
+  color: var(--plum);
+  align-items: flex-start;
+  padding-top: 2rem;
+}
+
+/* Bottom-left circle: Empower (soft sage) */
+.circle--empower {
+  width: 10.25rem;
+  height: 10.25rem;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(201, 216, 197, 0.85);
+  color: var(--ink);
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-bottom: 2.25rem;
+  padding-left: 1.4rem;
+}
+
+/* Bottom-right circle: Transform (soft plum tint with readable dark text) */
+.circle--transform {
+  width: 10.25rem;
+  height: 10.25rem;
+  bottom: 0;
+  right: 0;
+  background-color: rgba(74, 37, 69, 0.16);
+  color: var(--plum);
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-bottom: 2.25rem;
+  padding-right: 1.15rem;
+}
+
+/* Small marigold accent dot at the center overlap (accent only, no text) */
+.circles__accent {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background-color: var(--marigold);
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-3);
+  }
+
+  .circles {
+    width: 17.5rem;
+    height: 15.75rem;
+  }
+
+  .circle {
+    font-size: 1.05rem;
+  }
+
+  .circle--aware,
+  .circle--empower,
+  .circle--transform {
+    width: 10.5rem;
+    height: 10.5rem;
+  }
+
+  .circle--aware {
+    padding-top: 2rem;
+  }
+
+  .circle--empower,
+  .circle--transform {
+    padding-bottom: 2.3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-5);
+  }
+
+  .circles {
+    width: 24rem;
+    height: 21.5rem;
+  }
+
+  .circle {
+    font-size: 1.2rem;
+  }
+
+  .circle--aware,
+  .circle--empower,
+  .circle--transform {
+    width: 14.5rem;
+    height: 14.5rem;
+  }
+
+  .circle--aware {
+    padding-top: 2.8rem;
+  }
+
+  .circle--empower {
+    padding-bottom: 3.1rem;
+    padding-left: 2rem;
+  }
+
+  .circle--transform {
+    padding-bottom: 3.1rem;
+    padding-right: 1.6rem;
+  }
+
+  .circles__accent {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* 8. Reduced Motion Preference
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -165,102 +593,4 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* 7. Phase 1 Setup Preview (temporary; removed when sections are built)
-   -------------------------------------------------------------------------- */
-.setup-preview {
-  padding-block: var(--space-5);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--plum);
-  margin-bottom: var(--space-2);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--marigold);
-}
-
-.tagline {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.swatch-grid {
-  list-style: none;
-  padding: 0;
-  margin: var(--space-4) 0 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-@media (min-width: 768px) {
-  .swatch-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1280px) {
-  .swatch-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-
-.swatch {
-  padding: var(--space-3) var(--space-2);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.95rem;
-  border: 1px solid rgba(46, 36, 48, 0.12);
-}
-
-.swatch code {
-  font-size: 0.85rem;
-  opacity: 0.9;
-}
-
-.swatch--plum {
-  background-color: var(--plum);
-  color: var(--white);
-}
-
-.swatch--ink {
-  background-color: var(--ink);
-  color: var(--white);
-}
-
-.swatch--mist {
-  background-color: var(--mist);
-  color: var(--ink);
-}
-
-.swatch--blush {
-  background-color: var(--blush);
-  color: var(--ink);
-}
-
-.swatch--sage {
-  background-color: var(--sage);
-  color: var(--ink);
-}
-
-.swatch--marigold {
-  background-color: var(--marigold);
-  color: var(--ink);
 }

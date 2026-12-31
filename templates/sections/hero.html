@@ -1,0 +1,48 @@
+{# Section 1: Home / Hero
+   Features the brand tagline, headline, short intro, Join button, and
+   the signature three soft overlapping circles (Aware, Empower, Transform).
+   This motif is used only here in the hero, per guide.md. #}
+<section class="hero" id="home" aria-labelledby="hero-heading">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{{ site.tagline }}</p>
+      <h1 id="hero-heading" class="hero__title">{{ copy.hero.headline }}</h1>
+      <p class="hero__intro">{{ copy.hero.intro }}</p>
+
+      <div class="hero__actions">
+        {% if site.join_url.startswith('http') %}
+          <a
+            class="btn btn--primary"
+            href="{{ site.join_url }}"
+            target="_blank"
+            rel="noopener"
+          >
+            {{ copy.hero.cta_label }}
+          </a>
+        {% else %}
+          {# Uses #join until the client supplies the real Google Form URL #}
+          <a class="btn btn--primary" href="#join">
+            {{ copy.hero.cta_label }}
+          </a>
+        {% endif %}
+        <a class="hero__secondary-link" href="#about">Learn about us</a>
+      </div>
+    </div>
+
+    {# Signature motif: three soft overlapping circles for Aware, Empower, Transform #}
+    <div class="hero__visual" role="img" aria-label="Three overlapping circles representing Aware, Empower, and Transform">
+      <div class="circles" aria-hidden="true">
+        <span class="circle circle--aware">
+          <span class="circle__label">Aware</span>
+        </span>
+        <span class="circle circle--empower">
+          <span class="circle__label">Empower</span>
+        </span>
+        <span class="circle circle--transform">
+          <span class="circle__label">Transform</span>
+        </span>
+        <span class="circles__accent"></span>
+      </div>
+    </div>
+  </div>
+</section>

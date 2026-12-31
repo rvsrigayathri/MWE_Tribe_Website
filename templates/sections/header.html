@@ -1,0 +1,60 @@
+{# Sticky header with brand logo, section links, and Join button.
+   On mobile screens, links collapse into an accessible toggle menu. #}
+<header class="site-header" id="top">
+  <div class="container site-header__inner">
+    <a class="brand" href="#home" aria-label="{{ site.name }} — back to top">
+      {% if site.logo_path %}
+        <img
+          class="brand__logo"
+          src="{{ url_for('static', filename=site.logo_path) }}"
+          alt="{{ site.name }}"
+          width="140"
+          height="40"
+        >
+      {% else %}
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">{{ site.name }}</span>
+      {% endif %}
+    </a>
+
+    {# Mobile menu toggle button (hidden on tablet/desktop via CSS) #}
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open navigation menu"
+    >
+      <span class="menu-toggle__line" aria-hidden="true"></span>
+      <span class="menu-toggle__line" aria-hidden="true"></span>
+      <span class="menu-toggle__line" aria-hidden="true"></span>
+    </button>
+
+    {# Primary navigation links + Join button #}
+    <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        {% for link in nav_links %}
+          <li>
+            <a class="site-nav__link" href="{{ link.href }}">{{ link.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% if site.join_url.startswith('http') %}
+        <a
+          class="btn btn--primary btn--sm site-nav__cta"
+          href="{{ site.join_url }}"
+          target="_blank"
+          rel="noopener"
+        >
+          {{ copy.hero.cta_label }}
+        </a>
+      {% else %}
+        {# Uses #join until the client supplies the real Google Form URL #}
+        <a class="btn btn--primary btn--sm site-nav__cta" href="#join">
+          {{ copy.hero.cta_label }}
+        </a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
