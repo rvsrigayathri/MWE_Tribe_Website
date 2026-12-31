@@ -7,10 +7,12 @@
         <img
           class="brand__logo"
           src="{{ url_for('static', filename=site.logo_path) }}"
-          alt="{{ site.name }}"
-          width="140"
-          height="40"
+          alt=""
+          width="42"
+          height="42"
+          aria-hidden="true"
         >
+        <span class="brand__name">{{ site.name }}</span>
       {% else %}
         <span class="brand__dot" aria-hidden="true"></span>
         <span class="brand__name">{{ site.name }}</span>

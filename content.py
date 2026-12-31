@@ -18,8 +18,9 @@ SITE = {
     ),
     # Replace with the real Google Form URL once supplied by the client.
     "join_url": "[PLACEHOLDER: Google Form link]",
-    # Leave None until the client provides an SVG or PNG logo file.
-    "logo_path": None,
+    # Brand logo assets inside static/images/
+    "logo_path": "images/mwe-mark.png",
+    "logo_full_path": "images/mwe-logo.png",
 }
 
 # Navigation links for the sticky header (built in Phase 2).

@@ -257,8 +257,11 @@ a {
 }
 
 .brand__logo {
-  height: 2.25rem;
-  width: auto;
+  height: 2.6rem;
+  width: 2.6rem;
+  border-radius: 0.6rem;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 /* Hamburger button (mobile only) */
@@ -902,6 +905,15 @@ a {
   gap: var(--space-4);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid rgba(251, 247, 248, 0.22);
+}
+
+.footer__logo {
+  width: 7.75rem;
+  height: 7.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(251, 247, 248, 0.18);
+  margin-bottom: var(--space-2);
+  object-fit: cover;
 }
 
 .footer__heading {
